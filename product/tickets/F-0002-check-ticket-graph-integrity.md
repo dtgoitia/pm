@@ -2,7 +2,7 @@
 id: F-0002
 title: Check ticket graph integrity
 type: feature
-status: clarifying
+status: ready
 created: 2026-11-20T07:44:59+01:00
 related_to: [Q-0001]
 blocks: [F-0001, F-0006]
@@ -44,7 +44,7 @@ A ticket's status comes from the `status` field of its frontmatter. Statuses are
 
 The user runs `pm check` to check the tickets in the root directory for integrity problems. The command reports each problem on its own line, naming the file or files involved, the ticket ID (when known) and what is wrong. It exits with a non-zero code when it finds any problem, and with `0` otherwise, so it can be used in scripts and git hooks. It never changes any file; fixing problems is covered by [F-0006](F-0006-fix-ticket-graph-integrity-problems.md).
 
-Problems to detect include:
+`pm check` detects these problems:
 
 - `blocks` and `blocked_by` that disagree with each other, and likewise `supersedes` and `superseded_by`.
 - References to ticket IDs that don't exist, in any relationship field.
@@ -57,39 +57,38 @@ Problems to detect include:
 
 ## Acceptance criteria
 
-- [ ] Only markdown files whose frontmatter has `type: ticket` and contains `created_at`, `id`, `project` and `status` are treated as tickets.
-- [ ] Each ticket's title is taken from its frontmatter `title` field, which is optional.
-- [ ] The root directory is the value of `PM_ROOT_DIR` when it is set, and the current directory otherwise.
-- [ ] Tickets are found in any subdirectory of the root directory.
-- [ ] A dependency is recorded for every ID listed in a ticket's `blocks` or `blocked_by`.
-- [ ] A replacement is recorded for every ID listed in a ticket's `supersedes` or `superseded_by`.
-- [ ] An undirected link is recorded for every ID listed in a ticket's `related_to`.
-- [ ] A relationship between tickets of different projects is recorded the same way as one within a project.
-- [ ] Each ticket's status is taken from its frontmatter `status` field.
-- [ ] Tickets with status `done` or `deprecated` are reported as completed; tickets with `idea`, `clarifying`, `ready`, `ready_but_blocked` or `in_progress` are reported as not completed.
-- [ ] `pm check` checks the tickets in the root directory.
-- [ ] Each problem is reported on its own line, naming the file or files involved, the ticket ID when known, and what is wrong.
-- [ ] `pm check` exits with a non-zero code when it finds a problem, and with `0` when it finds none.
-- [ ] `pm check` never modifies any file.
-- [ ] A `blocks` entry without the matching `blocked_by` on the other ticket, or the other way round, is reported.
-- [ ] A `supersedes` entry without the matching `superseded_by` on the other ticket, or the other way round, is reported.
-- [ ] An entry in any relationship field naming an ID that no ticket has is reported.
-- [ ] A dependency cycle is reported.
-- [ ] A supersession cycle is reported.
-- [ ] A ticket listing its own ID in any relationship field is reported as a self-reference.
-- [ ] A file with `type: ticket` missing any of `id`, `created_at`, `project` or `status` is reported as a partial ticket.
-- [ ] Two or more tickets with the same `id` anywhere in the root directory are reported as duplicates.
-- [ ] A ticket whose `status` is not one of `idea`, `clarifying`, `ready`, `ready_but_blocked`, `in_progress`, `done` or `deprecated` is reported.
-- [ ] A markdown file whose frontmatter can't be parsed but contains `type: ticket` is reported.
+- [ ] F-0002-1: Only markdown files whose frontmatter has `type: ticket` and contains `created_at`, `id`, `project` and `status` are treated as tickets.
+- [ ] F-0002-2: Each ticket's title is taken from its frontmatter `title` field, which is optional.
+- [ ] F-0002-3: The root directory is the value of `PM_ROOT_DIR` when it is set, and the current directory otherwise.
+- [ ] F-0002-4: Tickets are found in any subdirectory of the root directory.
+- [ ] F-0002-5: A dependency is recorded for every ID listed in a ticket's `blocks` or `blocked_by`.
+- [ ] F-0002-6: A replacement is recorded for every ID listed in a ticket's `supersedes` or `superseded_by`.
+- [ ] F-0002-7: An undirected link is recorded for every ID listed in a ticket's `related_to`.
+- [ ] F-0002-8: A relationship between tickets of different projects is recorded the same way as one within a project.
+- [ ] F-0002-9: Each ticket's status is taken from its frontmatter `status` field.
+- [ ] F-0002-10: Tickets with status `done` or `deprecated` are reported as completed; tickets with `idea`, `clarifying`, `ready`, `ready_but_blocked` or `in_progress` are reported as not completed.
+- [ ] F-0002-11: `pm check` checks the tickets in the root directory.
+- [ ] F-0002-12: Each problem is reported on its own line, naming the file or files involved, the ticket ID when known, and what is wrong.
+- [ ] F-0002-13: `pm check` exits with a non-zero code when it finds a problem, and with `0` when it finds none.
+- [ ] F-0002-14: `pm check` never modifies any file.
+- [ ] F-0002-15: A `blocks` entry without the matching `blocked_by` on the other ticket, or the other way round, is reported.
+- [ ] F-0002-16: A `supersedes` entry without the matching `superseded_by` on the other ticket, or the other way round, is reported.
+- [ ] F-0002-17: An entry in any relationship field naming an ID that no ticket has is reported.
+- [ ] F-0002-18: A dependency cycle is reported.
+- [ ] F-0002-19: A supersession cycle is reported.
+- [ ] F-0002-20: A ticket listing its own ID in any relationship field is reported as a self-reference.
+- [ ] F-0002-21: A file with `type: ticket` missing any of `id`, `created_at`, `project` or `status` is reported as a partial ticket.
+- [ ] F-0002-22: Two or more tickets with the same `id` anywhere in the root directory are reported as duplicates.
+- [ ] F-0002-23: A ticket whose `status` is not one of `idea`, `clarifying`, `ready`, `ready_but_blocked`, `in_progress`, `done` or `deprecated` is reported.
+- [ ] F-0002-24: A markdown file whose frontmatter can't be parsed but contains `type: ticket` is reported.
 
 ## Open questions
 
 <!-- what keeps this item at "clarifying" -->
-
-- Is the list of problems under _Integrity checks_ complete? It reads "Problems to detect include:", which suggests there could be others. If it's complete, the wording becomes "`pm check` detects these problems:" and the criteria cover everything; if not, the missing problems need adding.
 
 ## Notes / history
 
 - 2026-11-21: Finding and reading tickets (what counts as a ticket, dependencies, statuses) moved here from F-0001, which it now blocks.
 - 2026-11-21: Fixing problems split out into F-0006; this item now only detects them. `status` became a required ticket field; `title` stays optional (F-0001 shows `(untitled)` when missing).
 - 2026-12-09: Aligned with pm-ai's pm-lint, which `pm check` may replace: statuses are now pm-ai's (`cancelled` dropped in favour of `deprecated`), and the relationship fields gained `related_to`, `supersedes` and `superseded_by`.
+- 2026-12-09: The list of integrity problems is confirmed complete.
