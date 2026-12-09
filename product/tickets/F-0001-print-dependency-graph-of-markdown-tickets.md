@@ -2,7 +2,7 @@
 id: F-0001
 title: Print dependency graph of markdown tickets
 type: feature
-status: ready_but_blocked
+status: ready
 created: 2026-11-20T07:24:03+01:00
 related_to: [Q-0001]
 blocks: [F-0005]

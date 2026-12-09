@@ -2,7 +2,8 @@
 id: F-0002
 title: Check ticket graph integrity
 type: feature
-status: in_progress
+status: done
+completed_at: 2026-12-09T10:38:34+01:00
 created: 2026-11-20T07:44:59+01:00
 related_to: [Q-0001]
 blocks: [F-0001, F-0006]
