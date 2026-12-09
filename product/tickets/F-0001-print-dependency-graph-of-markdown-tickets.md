@@ -25,7 +25,7 @@ The tool assumes the tickets and the links between them are healthy, as defined 
 
 The output never uses colours. Rows are printed as they are, whatever the terminal's width; wrapping or cutting long lines is left to the terminal emulator.
 
-Only not-completed tickets are shown: tickets with status `done` or `cancelled` are hidden. All projects are shown together in one pool, with rows ordered only by the blocking relationships, not grouped by project.
+Only not-completed tickets are shown: tickets with status `done` or `deprecated` are hidden. All projects are shown together in one pool, with rows ordered only by the blocking relationships, not grouped by project.
 
 Each ticket takes exactly one row, showing its ID, title and status. A ticket without a title shows `(untitled)` in its place. To the left of each row, a graph of lines shows the blocking relationships:
 
@@ -42,7 +42,7 @@ Each ticket takes exactly one row, showing its ID, title and status. A ticket wi
 - [ ] `pm graph` prints the dependency graph of the tickets in the root directory (as defined in F-0002) and exits.
 - [ ] The output contains no colours or other terminal styling.
 - [ ] Rows are never wrapped or truncated to fit the terminal's width.
-- [ ] Tickets with status `done` or `cancelled` do not appear in the graph.
+- [ ] Tickets with status `done` or `deprecated` do not appear in the graph.
 - [ ] Tickets from all projects appear in one graph, not grouped by project.
 - [ ] The graph shows each ticket on exactly one row, with its ID, title and status.
 - [ ] A ticket without a title shows `(untitled)` as its title.
@@ -85,3 +85,4 @@ Each ticket takes exactly one row, showing its ID, title and status. A ticket wi
   ```
 
 - 2026-11-21: Split: the interactive TUI and cursor navigation moved to F-0005, and finding and reading tickets moved to F-0002. F-0001 now only prints the graph.
+- 2026-12-09: Statuses now follow F-0002 (pm-ai's statuses): `deprecated` replaces `cancelled` as the completed status hidden from the graph. The example above predates the change.
