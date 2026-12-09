@@ -2,7 +2,7 @@
 id: F-0001
 title: Print dependency graph of markdown tickets
 type: feature
-status: clarifying
+status: ready_but_blocked
 created: 2026-11-20T07:24:03+01:00
 related_to: [Q-0001]
 blocks: [F-0005]
@@ -39,27 +39,27 @@ Each ticket takes exactly one row, showing its ID, title and status. A ticket wi
 
 ## Acceptance criteria
 
-- [ ] `pm graph` prints the dependency graph of the tickets in the root directory (as defined in F-0002) and exits.
-- [ ] The output contains no colours or other terminal styling.
-- [ ] Rows are never wrapped or truncated to fit the terminal's width.
-- [ ] Tickets with status `done` or `deprecated` do not appear in the graph.
-- [ ] Tickets from all projects appear in one graph, not grouped by project.
-- [ ] The graph shows each ticket on exactly one row, with its ID, title and status.
-- [ ] A ticket without a title shows `(untitled)` as its title.
-- [ ] Every blocking relationship is drawn as a line from the blocker's row to the blocked ticket's row.
-- [ ] Two tickets are never shown as connected without a line between them, including when their markers sit in consecutive rows of the same column.
-- [ ] Every ticket's row is below the rows of all its blockers.
-- [ ] Roots are ordered by `▸N`, highest first; roots with the same N are ordered alphabetically by ID.
-- [ ] Sibling subtrees under a ticket are ordered like roots: by `▸N` descending, then alphabetically by ID.
-- [ ] A ticket that blocks others shows `▸N`, counting the not-completed tickets it blocks directly or transitively.
-- [ ] A ticket with more than one not-completed blocker shows `⑂N blockers`, its number of not-completed blockers.
-- [ ] Graph columns are reused once their line has ended.
+- [ ] F-0001-1: `pm graph` prints the dependency graph of the tickets in the root directory (as defined in F-0002) and exits.
+- [ ] F-0001-2: The output contains no colours or other terminal styling.
+- [ ] F-0001-3: Rows are never wrapped or truncated to fit the terminal's width.
+- [ ] F-0001-4: Tickets with status `done` or `deprecated` do not appear in the graph.
+- [ ] F-0001-5: Tickets from all projects appear in one graph, not grouped by project.
+- [ ] F-0001-6: The graph shows each ticket on exactly one row, with its ID, title and status.
+- [ ] F-0001-7: A ticket without a title shows `(untitled)` as its title.
+- [ ] F-0001-8: Every blocking relationship is drawn as a line from the blocker's row to the blocked ticket's row.
+- [ ] F-0001-9: Two tickets are never shown as connected without a line between them, including when their markers sit in consecutive rows of the same column.
+- [ ] F-0001-10: Where a line joins another line, the junction is drawn with a connecting character (`┬ ┼ ╮ ┤ ├ ╭`).
+- [ ] F-0001-11: Where a vertical line crosses a horizontal line without joining it, the crossing is drawn as `│`, so it can't be mistaken for a junction.
+- [ ] F-0001-12: Every ticket's row is below the rows of all its blockers.
+- [ ] F-0001-13: Roots are ordered by `▸N`, highest first; roots with the same N are ordered alphabetically by ID.
+- [ ] F-0001-14: Sibling subtrees under a ticket are ordered like roots: by `▸N` descending, then alphabetically by ID.
+- [ ] F-0001-15: A ticket that blocks others shows `▸N`, counting the not-completed tickets it blocks directly or transitively.
+- [ ] F-0001-16: A ticket with more than one not-completed blocker shows `⑂N blockers`, its number of not-completed blockers.
+- [ ] F-0001-17: Graph columns are reused once their line has ended.
 
 ## Open questions
 
 <!-- what keeps this item at "clarifying" -->
-
-- Should there be an acceptance criterion for line joins (`┬ ┼ ╮ ┤ ├ ╭` connect; a vertical `│` through a horizontal line just crosses it)?
 
 ## Notes / history
 
@@ -86,3 +86,4 @@ Each ticket takes exactly one row, showing its ID, title and status. A ticket wi
 
 - 2026-11-21: Split: the interactive TUI and cursor navigation moved to F-0005, and finding and reading tickets moved to F-0002. F-0001 now only prints the graph.
 - 2026-12-09: Statuses now follow F-0002 (pm-ai's statuses): `deprecated` replaces `cancelled` as the completed status hidden from the graph. The example above predates the change.
+- 2026-12-09: Line joins and crossings got their own acceptance criteria.
