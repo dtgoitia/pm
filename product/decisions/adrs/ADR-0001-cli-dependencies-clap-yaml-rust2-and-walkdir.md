@@ -1,7 +1,7 @@
 ---
 id: ADR-0001
 title: "CLI dependencies: clap, yaml-rust2 and walkdir"
-question:
+question: Q-0002
 created_at: 2026-12-09T10:31:03+01:00
 ---
 
